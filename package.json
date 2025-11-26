@@ -1,0 +1,19 @@
+{
+  "name": "ellty-second-assignment",
+  "private": true,
+  "scripts": {
+    "start:server": "npm run dev --prefix server",
+    "start:client": "npm run dev --prefix client",
+    "dev": "concurrently -n SERVER,CLIENT -c red,green \"npm run start:server\" \"npm run start:client\"",
+    "build:client": "npm run build --prefix client",
+    "build:server": "npx tsc --build server/tsconfig.json",
+    "build": "npm run build:client && npm run build:server",
+    "start": "node server/dist/server.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  }
+}
